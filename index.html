@@ -80,6 +80,10 @@ details li{break-inside:avoid;font-size:15px;padding-bottom:12px;overflow-wrap:a
 .blk{grid-template-columns:minmax(0,1fr)}
 thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule)}td{display:block;border:0;padding:3px 0}td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}td:first-child{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.resp{list-style:none;margin:.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem 2rem}
+.resp li{border-top:1px solid currentColor;padding-top:.7rem}
+.resp b,.resp a{display:block}
+.resp a{color:inherit;overflow-wrap:anywhere;text-underline-offset:.2em}
 </style></head><body>
 <header><div class="w"><b><a href="#inicio">Observatorio de Economía Regional</a></b>
 <nav aria-label="Secciones"><a href="#observatorio">El observatorio</a><a href="#region">Cifras</a><a href="#indicadores">Indicadores</a><a href="#metodo">Método</a><a href="#productos">Productos</a><a href="#boletines">Boletín</a><a href="#referentes">Referentes</a><a href="#colaborar">Contacto</a></nav></div></header>
@@ -163,7 +167,9 @@ thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid var(-
 <details><summary>Referencias bibliográficas</summary><ul id="bib"></ul></details></div></section>
 
 <section class="band dark" id="colaborar"><div class="w two"><h2>Un proyecto para construir en red</h2><div><p class="big">La propuesta contempla colaborar con universidades, instituciones de gobierno, empresas y organizaciones sociales que trabajen con información del noreste.</p>
-<p>El equipo está en integración. Correo de contacto: por definir.</p></div></div></section>
+<h3 style="margin-top:2rem">Responsables y contacto</h3>
+<ul class="resp"><li><b>Reyna Elizabeth Rodríguez Pérez</b><a href="mailto:reynarodriguez@uadec.edu.mx">reynarodriguez@uadec.edu.mx</a></li>
+<li><b>David Castro Lugo</b><a href="mailto:david.castro@uadec.edu.mx">david.castro@uadec.edu.mx</a></li></ul></div></div></section>
 </main>
 <div class="sarape"></div>
 <footer><div class="w"><div><h3>Observatorio de Economía Regional</h3><p>Propuesta en desarrollo. Esta página es una versión preliminar y no representa una publicación oficial de la UAdeC. Actualizada en diciembre de 2026.</p></div>
