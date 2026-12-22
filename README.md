@@ -19,6 +19,10 @@ Si hay varios números, separa cada uno con una coma. El `resumen` es opcional.
 
 Las cifras de las gráficas están en `index.html`, en la línea que empieza con `const cif=`. Al cambiarlas, revisa también los títulos y textos de cada gráfica, y el archivo `datos/noreste.csv`.
 
+## Actualizar el tablero
+
+Las series del tablero están en `index.html`, en el bloque que empieza con `const ser=`. En cada serie, `C` es Coahuila, `N` es Nuevo León y `T` es Tamaulipas, y los valores van del periodo más antiguo al más reciente. `null` indica que no hay dato. Agrega el valor nuevo al final de los tres estados y también en `datos/series.csv`.
+
 ## Créditos
 
 - Cifras: INEGI. Cada gráfica enlaza su boletín.

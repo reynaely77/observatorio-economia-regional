@@ -5,7 +5,7 @@
 <meta name="description" content="Propuesta de observatorio para estudiar la economía, el trabajo y el bienestar en Coahuila, Nuevo León y Tamaulipas.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0a11);--ink:light-dark(#2a0b16,#fbeef0);--soft:light-dark(#6b4450,#d5b3bc);--rule:light-dark(#e6cfd5,#54303b);--red:light-dark(#a00f37,#ff8ea6);--wine:#8c0b2f;--deep:#4a0419;--c:#ffc13d;--n:#ff8fb0;--t:#4fd0c4}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0a11);--ink:light-dark(#2a0b16,#fbeef0);--soft:light-dark(#6b4450,#d5b3bc);--rule:light-dark(#e6cfd5,#54303b);--red:light-dark(#a00f37,#ff8ea6);--wine:#8c0b2f;--deep:#4a0419;--c:#ffc13d;--n:#ff6f9c;--t:#8fe8dd}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
@@ -84,9 +84,31 @@ thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid var(-
 .resp li{border-top:1px solid currentColor;padding-top:.7rem}
 .resp b,.resp a{display:block}
 .resp a{color:inherit;overflow-wrap:anywhere;text-underline-offset:.2em}
+.tab{display:grid;grid-template-columns:minmax(210px,3fr) minmax(0,9fr);gap:clamp(24px,4vw,64px);margin-top:48px}
+.tl label{display:block;font-weight:600;margin-bottom:8px}.tl select{display:none}
+.tl ul{list-style:none;margin:0;padding:0}
+.tl button,.tv button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.tl button{width:100%;min-height:44px;padding:9px 12px;line-height:1.25;border-bottom:1px solid #ffffff2e}
+.tl button:hover{background:#ffffff14}.tl button[aria-pressed=true],.tv button[aria-pressed=true]{background:var(--c);color:#2a0b16;font-weight:700}
+.tp h3{font-size:clamp(25px,3vw,32px)}.tp h3:focus{outline:0}
+.tv{display:flex;flex-wrap:wrap;margin-bottom:18px}.tv:empty{display:none}.tv button{min-height:44px;padding:0 16px;border:1px solid #ffffff66;margin-right:-1px}
+.tk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.tk dt{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;line-height:1.2}.tk dt::before{content:"";flex:none;width:18px;height:4px;background:var(--k)}
+.tk dd{margin:4px 0 0;font:700 clamp(21px,2.6vw,30px)/1.1 "Familjen Grotesk",sans-serif;white-space:nowrap}.tk small{display:block;font:400 14px/1.35 Figtree,sans-serif;color:#f0c9d3;margin-top:4px;white-space:normal}
+.tg{position:relative}.tg svg{display:block;width:100%;height:340px;overflow:visible;touch-action:pan-y}
+.tg text{font:500 13px Figtree,sans-serif;fill:#f0c9d3}.tg .l{font-weight:700;fill:#fff}
+.tip{position:absolute;top:0;pointer-events:none;background:#fff;color:#2a0b16;padding:9px 12px;font-size:14px;line-height:1.5;width:max-content;max-width:210px}
+.tip b{display:block}.tip span{display:flex;align-items:center;gap:7px}.tip i{width:14px;height:4px;background:var(--k);outline:1px solid #2a0b1655}.tip em{margin-left:auto;padding-left:14px;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(20px,3vw,44px);margin:30px 0 0;padding-top:24px;border-top:1px solid #ffffff55}
+.ficha dt{font-weight:700}.ficha dd{margin:4px 0 0;font-size:16px}
+.dark summary::before{color:var(--c)}
+.tabs{max-height:420px;overflow:auto}.tt{margin-top:0;font-size:15px;font-variant-numeric:tabular-nums}.tt thead{display:table-header-group}.tt tr{display:table-row}.tt th,.tt td{display:table-cell;padding:9px 12px 9px 0;border-bottom:1px solid #ffffff2e;color:#fff;font-size:15px!important;text-align:right}.tt th:first-child,.tt td:first-child{text-align:left;font-weight:600}.tt thead th{position:sticky;top:0;background:var(--deep)}
+@media(max-width:860px){.tab{grid-template-columns:minmax(0,1fr);margin-top:32px}.tl ul{display:none}.tl select{display:block;width:100%;min-height:48px;font:600 17px Figtree,sans-serif;padding:0 12px;background:#fff;color:#2a0b16;border:0;border-radius:0}}
+@media(max-width:600px){.ficha{grid-template-columns:minmax(0,1fr)}.tg svg{height:290px}.tk dt{font-size:14px;gap:6px}}
+.tp .per{margin-bottom:14px}.tl2{font-weight:600;font-size:15px;margin-bottom:12px}
 </style></head><body>
 <header><div class="w"><b><a href="#inicio">Observatorio de Economía Regional</a></b>
-<nav aria-label="Secciones"><a href="#observatorio">El observatorio</a><a href="#region">Cifras</a><a href="#indicadores">Indicadores</a><a href="#metodo">Método</a><a href="#productos">Productos</a><a href="#boletines">Boletín</a><a href="#referentes">Referentes</a><a href="#colaborar">Contacto</a></nav></div></header>
+<nav aria-label="Secciones"><a href="#observatorio">El observatorio</a><a href="#region">Cifras</a><a href="#tablero">Tablero</a><a href="#indicadores">Indicadores</a><a href="#metodo">Método</a><a href="#productos">Productos</a><a href="#boletines">Boletín</a><a href="#referentes">Referentes</a><a href="#colaborar">Contacto</a></nav></div></header>
 <main>
 <section class="band hero" id="inicio"><div class="w"><div>
 <span class="tag">Propuesta en desarrollo</span>
@@ -94,8 +116,8 @@ thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid var(-
 <p>Información económica, social y ambiental de Coahuila, Nuevo León y Tamaulipas, reunida, comparada y explicada en un solo lugar.</p>
 <a class="cta" href="#region">Ver la región en cifras</a></div>
 <div><svg id="map" viewBox="-4 -4 708 886" role="img" aria-label="Mapa de los municipios de Coahuila, Nuevo León y Tamaulipas"><g class="m"></g><g class="o"></g>
-<g fill="#2a0b16"><text x="70" y="300" stroke="#ffc13d">Coahuila</text><text x="412" y="402" text-anchor="middle" stroke="#ff8fb0">Nuevo León</text><text x="552" y="622" text-anchor="middle" stroke="#4fd0c4">Tamaulipas</text></g>
-<g class="city"><circle cx="304" cy="509.5" r="7"/><text x="293" y="515" text-anchor="end" stroke="#ffc13d">Saltillo</text><circle cx="374.5" cy="481" r="7"/><text x="386" y="475" stroke="#ff8fb0">Monterrey</text><circle cx="494.7" cy="702.2" r="7"/><text x="507" y="708" stroke="#4fd0c4">Cd. Victoria</text></g></svg>
+<g fill="#2a0b16"><text x="70" y="300" stroke="#ffc13d">Coahuila</text><text x="412" y="402" text-anchor="middle" stroke="#ff6f9c">Nuevo León</text><text x="552" y="622" text-anchor="middle" stroke="#8fe8dd">Tamaulipas</text></g>
+<g class="city"><circle cx="304" cy="509.5" r="7"/><text x="293" y="515" text-anchor="end" stroke="#ffc13d">Saltillo</text><circle cx="374.5" cy="481" r="7"/><text x="386" y="475" stroke="#ff6f9c">Monterrey</text><circle cx="494.7" cy="702.2" r="7"/><text x="507" y="708" stroke="#8fe8dd">Cd. Victoria</text></g></svg>
 <p id="say" aria-live="polite">Toca el mapa para ver el nombre de cada municipio.</p></div></div></section>
 <div class="sarape"></div>
 
@@ -118,9 +140,20 @@ thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid var(-
 <figure><h3>La informalidad laboral es más alta en Tamaulipas</h3><p class="per">Porcentaje de la población ocupada, tercer trimestre de 2026</p><div class="bars" id="g4"></div><p><strong>Cómo leerlo.</strong> Es la proporción de personas ocupadas que trabajan en condiciones de informalidad (tasa TIL1), sea en negocios informales o en empleos sin protección.</p><p class="src">Fuente: INEGI, ENOE: <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11_Coah.pdf">Coahuila</a>, <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11_NL.pdf">Nuevo León</a> y <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11_Tamps.pdf">Tamaulipas</a></p></figure>
 </div><p class="note" id="csv" hidden><a href="datos/noreste.csv" download>Descargar estas cifras (CSV)</a></p></div></section>
 
+<div class="sarape"></div>
+<section class="band dark" id="tablero"><div class="w"><div class="two"><h2>Compara a los tres estados</h2><p class="big">Elige un indicador para ver cómo ha cambiado en Coahuila, Nuevo León y Tamaulipas. Cada uno trae su ficha con definición, fuente y limitaciones.</p></div>
+<div class="tab"><div class="tl"><label for="ts">Indicador</label><select id="ts"></select><ul id="tb"></ul></div>
+<div class="tp"><h3 id="tt" tabindex="-1"></h3><p class="per" id="tu"></p><div class="tv" id="tv" role="group" aria-label="Qué mostrar"></div>
+<p class="tl2" id="tl2"></p><dl class="tk" id="tk"></dl>
+<div class="tg" id="tg"><svg id="tsv" role="img" tabindex="0"></svg><div class="tip" id="tip" hidden></div></div>
+<p class="src" id="tn"></p>
+<dl class="ficha" id="tf"></dl>
+<details><summary>Ver los datos en una tabla</summary><div class="tabs"><table class="tt" id="tda"></table></div></details>
+<p class="note" id="csv2" hidden><a href="datos/series.csv" download>Descargar las series de los diez indicadores (CSV)</a></p></div></div></div></section>
+
 <section class="band" id="indicadores"><div class="w"><div class="two"><h2>Qué se va a medir: 26 indicadores en seis bloques</h2><p class="big">La selección es preliminar. Se empezará por los datos estatales y los municipales se agregarán conforme se verifiquen sus fuentes.</p></div>
 <div class="blk" id="blk"></div>
-<p class="empty"><strong>El tablero está en preparación.</strong> Permitirá consultar y comparar los indicadores de los tres estados. Cada uno tendrá una ficha con su definición, fuente, cálculo, fecha de actualización y limitaciones.</p></div></section>
+<p class="empty"><strong>Diez de estos indicadores ya se pueden comparar en el <a href="#tablero">tablero</a>.</strong> Los demás se agregarán conforme se verifiquen sus series.</p></div></section>
 
 <section class="band wine" id="metodo"><div class="w"><div class="two"><h2>Datos que cualquiera podrá revisar</h2><p class="big">Los datos vendrán de fuentes oficiales y los cálculos quedarán documentados para que puedan reproducirse.</p></div>
 <ol>
@@ -135,7 +168,7 @@ thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid var(-
 <section class="band" id="productos"><div class="w"><div class="two"><h2>Qué se publicará y cuándo</h2><p class="big">Los plazos son preliminares y se cuentan a partir de la aprobación del proyecto.</p></div>
 <table><thead><tr><th>Producto</th><th>Contenido</th><th>Cuándo</th></tr></thead><tbody>
 <tr><td>Boletín mensual</td><td>Lectura breve de la coyuntura en los tres estados, con un tema central en cada número</td><td data-l="Cuándo">Cada mes, desde el mes 4</td></tr>
-<tr><td>Tablero de indicadores</td><td>Consulta y comparación de los tres estados</td><td data-l="Cuándo">Piloto en el mes 6, público en el mes 8</td></tr>
+<tr><td>Tablero de indicadores</td><td>Consulta y comparación de los tres estados. Ya hay una primera versión con diez indicadores</td><td data-l="Cuándo">Piloto en el mes 6, público en el mes 8</td></tr>
 <tr><td>Base de datos y fichas metodológicas</td><td>Series descargables con su fuente, cálculo y limitaciones</td><td data-l="Cuándo">Según el calendario de cada fuente</td></tr>
 <tr><td>Seminario</td><td>Discusión de resultados con especialistas y usuarios</td><td data-l="Cuándo">Una vez al año</td></tr>
 <tr><td>Informe anual</td><td>Balance de la región y evaluación del observatorio</td><td data-l="Cuándo">Mes 12</td></tr>
@@ -196,6 +229,92 @@ pon('g2',cif.exp.map((v,k)=>fila(k,v,18533.5,num(v))).join(''));
 pon('g3',nom.map((n,k)=>`<div class="bar m"><span>${n}</span><div style="display:block"><div><i style="width:${cif.muj[k]*.72}%;background:${col[k]}"></i><small>Mujeres <b>${num(cif.muj[k])} %</b></small></div><div><i style="width:${cif.hom[k]*.72}%;background:#fff"></i><small>Hombres <b>${num(cif.hom[k])} %</b></small></div></div></div>`).join(''));
 pon('g4',cif.inf.map((v,k)=>fila(k,v,50,num(v)+' %')).join(''));
 if(self===top)document.getElementById('csv').hidden=false;
+// Tablero. Las series viven aquí; datos/series.csv tiene los mismos valores para descargar.
+const ser={
+"pib":{"C":[100,98.688,87.324,95.397,96.873,96.103,95.827,93.323],"N":[100,100.513,91.312,97.74,101.028,104.406,108.318,109.951],"T":[100,102.83,94.442,99.035,102.292,102.019,105.18,107.053]},
+"man":{"C":[44.7,43.7,43.3,45,47,44.2,42.2,41.7],"N":[31.6,30.7,30.3,32.4,33.5,32.2,31.4,30.2],"T":[29,30,30.1,31.7,32.8,30.5,30.7,30.6]},
+"itaee":{"C":[-1.7,1.7,-0.7,-4.6,-6.3,-29.1,-10.1,0.4,4,38.7,2.6,-2.2,-0.9,-2.8,4.1,5.7,1.3,-1.6,-1.2,-3.3,-4,1.1,-0.2,0.7,0.4,-0.4,-2.9,-4.5,-4.4,-1],"N":[4.3,0.9,-0.2,-2.8,-2.1,-22.1,-8.6,-2,-1.2,25.7,5.8,0.3,2.5,2.4,3,4.8,3.7,2,3.6,4.1,1.6,2.8,5.2,3.7,2.3,3.6,-1.3,2.5,1.3,2],"T":[4.2,0,4,2.8,0.1,-17.3,-9.1,-5.8,-4,15.7,5.8,3,1.6,6.5,3.2,1.8,1.7,-2.2,-0.4,-0.5,0.3,3.2,2.5,4.3,1.2,2.4,3.3,3.8,4.9,4.4]},
+"exp":{"C":[10365.1,12176.6,12764.9,12200,11060.3,6276.9,12105.8,13058.4,12368.5,12956.9,12500.5,14461.1,13624.8,14826.8,15274.2,16287.8,15753.5,16150.7,17118.4,16398.4,15600.4,17818.1,17262.6,17288.2,15233.7,16958.4,17093,16220,14889,17967.5],"N":[9701.6,10918.3,11321.8,10507.5,9107.8,7117.5,9051.2,10278.5,8977.1,10484.7,10532.1,11063.6,11729.9,13782.1,14234,13325.7,13359,14175.6,14238,14248.9,13429.2,14202.5,15516.7,15452.2,13198.6,14769.2,14891.6,16205.9,14537.6,18533.5],"T":[7431.6,8173.6,8157.3,8110.7,7270.9,5147.4,7837.1,8628.7,7624.6,8490.6,9211.4,10353.1,8299,9204.8,9103.8,8819.1,8117.2,8645.7,8857.4,8662.3,8408.8,9020.2,9391.5,9439,8383.2,9632.4,9348.6,8932.3,7699.7,9362.6]},
+"muj":{"C":[44.4,46.2,45.5,44.2,43.5,null,42.5,43.7,43.8,44.9,45.5,45.7,45.1,46.4,46,47.1,46.4,48.2,46.2,48.4,45.8,47.1,46.8,46.1,46,46.9,45.7,45.4,45.9,46.5,45.3],"N":[44.8,45.2,45,46.1,45.6,null,43.6,44.7,43.5,46.5,45.9,46.2,45.1,45.7,46.2,46.6,46.5,46.6,46.6,46.6,47.1,47.8,48.1,48.4,45.3,46.6,47.8,47.3,46.7,47.4,48],"T":[46.8,47.9,46.8,47.5,46.2,null,41.2,44.5,43.4,46.7,46.3,47.7,45.4,46.6,45.9,46.8,45.3,47.1,46.9,47.9,46.5,47.3,47.8,46.7,46.7,47.1,46.5,46.5,45.2,45.1,42.9]},
+"hom":{"C":[76,76.9,77.5,77.1,75.5,null,74.3,76.1,75.4,77.6,77.2,76.7,76.7,77.3,76.5,77.2,76.3,76.7,75.7,76.1,75.1,76.5,76.4,75,74.1,75.8,73.6,74.8,74.4,74.8,72.9],"N":[76.7,76.7,76.7,77,76.7,null,73.6,74.4,74.6,76.9,76.4,76.3,75.9,76.2,76.3,77.3,76.4,75.9,75.5,75.7,75.2,76.1,76.6,76.9,75.4,76.9,76.8,76.9,75.2,74.5,74.6],"T":[77.7,78.9,77.9,77.3,75.4,null,73.2,74.6,74.7,74.9,75.5,75.6,75,76.2,75.6,75.4,75,76.4,75,75.7,75.2,75.6,75.8,73.5,74,75.1,74.4,73.1,73.6,72.7,70.7]},
+"desoc":{"C":[4.2,4.9,4.8,4.3,4.8,null,7.4,6.2,5.1,4.8,4.9,4.8,5,4,4.2,3.4,3.6,3.7,3.9,4.3,4.2,3.7,4.1,3.5,3.5,3.8,3.9,3.1,3.4,3.7,3.4],"N":[3.4,3.5,3.6,3.7,3.7,null,5.3,4.2,4.9,4.7,4.6,3.7,4.2,3.7,4.1,3.6,3.1,3.4,3.2,2.7,2.9,2.6,3.6,2.6,2.8,2.8,3.2,2.8,2.8,2.5,2.9],"T":[3.7,3.4,3.6,3.2,3.2,null,3.8,3.3,3.8,3,3.7,3.6,3.8,3.4,3.7,3.1,2.8,3.2,3.3,3.3,3.1,3.4,3.3,3,3.4,3.7,3.2,2.6,2.7,3.2,2.8]},
+"til1":{"C":[33.1,33.6,34.4,34.2,34,null,36.4,36.3,36.1,36.5,36,35.4,34,35.4,34.7,34.2,34.6,35,33.8,35.5,33.8,35,34.6,35.4,33.1,34.2,33.3,33.3,34.2,35.5,34.8],"N":[38.7,37.9,37.9,37.5,37.3,null,36.6,36.4,34.9,37.7,37.1,36.7,36.7,37.7,36.4,35.8,36.7,36.1,36.9,37,36,35.4,34.9,33.3,32.5,33.7,34.2,35.4,34.9,34.8,35],"T":[43.3,44.5,45,43.9,44.8,null,41.1,44.3,43.7,45.2,45.9,45.5,43.9,45.7,45,44.7,44.1,44.9,43.1,42.9,42,42.2,44.4,45.7,45.5,46.4,44.9,45.9,44.3,44.4,43.2]},
+"tcco":{"C":[13.9,13.7,13.9,12.6,17.8,null,18.3,18.6,20.3,19.3,18.4,18.6,28.1,25.5,25.2,23.8,28.9,25.8,23.2,23.3,29.8,29.1,27.4,28.2,28.7,29.9,28.6,32.5,34.6,35,34.8],"N":[6.6,8.3,8.4,7.8,11.3,null,13.5,11.3,13.4,14.6,12.8,14.2,19.4,17.3,17.6,16.9,22,19.4,19.3,17.7,22,21.7,20.7,18.3,20.8,20.1,21,21.2,23.4,23.4,23.4],"T":[25.3,24.8,26.3,27.1,27.8,null,28.4,28.6,31.4,32.1,27.1,27.6,39.1,38.2,35.7,33.1,38.9,37.3,35.7,33.7,43.9,40.8,38.9,39.5,39.3,39.5,39.7,42.6,46.1,44.5,44.7]},
+"ing":{"C":[3227,3407,3517,3403,3463,null,3246,3248,3377,3401,3551,3489,3518,3525,3539,3533,3678,3825,3888,3869,3856,4022,4029,3968,3963,4195,4054,4024,4283,4376,4279],"N":[3483,3785,3881,4005,4164,null,3770,4100,4124,4111,4194,4082,4069,3985,3970,3997,4393,4236,4404,4522,4696,4662,4701,4742,4765,4740,4808,5036,4887,5080,4935],"T":[2883,3057,2977,2959,2983,null,2855,2890,2989,3020,3134,3133,3193,3324,3263,3343,3487,3445,3591,3649,3687,3642,3738,3608,3753,3836,3876,3879,4223,3914,3849]},
+"pl":{"C":[28.5,26.4,25.8,25.8,25.4,null,30.7,28.6,28,27.3,27.8,26.9,27.3,26.1,24.8,23.2,27.2,24.2,25.6,25,25,23.8,23.8,24.4,23.5,22.2,24.1,24.9,22.7,24.8,22.9],"N":[24.7,23.5,21.9,21.2,20.2,null,28.7,24.3,24.1,23.8,22.7,23.1,22.8,24.2,24.8,23.8,23.8,25.3,23.8,24.9,22.8,22.2,21.7,20.4,22.4,21.8,19.6,19.4,20.4,21,19.8],"T":[34.3,34.2,33.8,33.8,33.1,null,39.4,35.5,34.3,33.6,32.5,30.9,33.4,32,33.7,32.8,32.5,33,32.3,28.4,29,27.6,27.5,29.5,26.8,26.6,26.2,25.3,23.2,25.7,26.2]}
+};
+const enoe='https://www.inegi.org.mx/programas/enoe/15ymas/',pib='https://www.inegi.org.mx/programas/pibent/2018/',pl='https://www.inegi.org.mx/desarrollosocial/pl/';
+const corte='No hay dato del segundo trimestre de 2020, porque la pandemia suspendió la encuesta.';
+const tabl=[
+{t:'PIB estatal',u:'Índice, 2018 = 100',d:1,a:1,c:'%',v:[['','pib']],def:'Valor de los bienes y servicios que se producen en el estado en un año, sin el efecto de los precios.',lee:'Todos parten de 100 en 2018. Un valor de 110 indica que la economía produce 10 % más que ese año.',f:['INEGI, PIB por Entidad Federativa',pib],lim:'Muestra cuánto creció cada economía, no su tamaño. El dato de 2025 es preliminar.'},
+{t:'Actividad económica trimestral',u:'Variación porcentual anual, cifras originales',s:' %',d:1,v:[['','itaee']],def:'Cambio en la producción del estado frente al mismo trimestre del año anterior, según el Indicador Trimestral de la Actividad Económica Estatal (ITAEE).',lee:'Arriba de cero la economía creció. Debajo de cero, se contrajo.',f:['INEGI, ITAEE','https://www.inegi.org.mx/programas/itaee/2018/'],lim:'Usa cifras originales, así que puede variar unas décimas frente a la gráfica de arriba, que descuenta los efectos de temporada. El salto de 2021 se debe a la comparación con la caída de 2020.'},
+{t:'Peso de las manufacturas',u:'Porcentaje del PIB estatal, a precios corrientes',s:' %',d:1,a:1,c:'p',v:[['','man']],def:'Parte del PIB estatal que generan las industrias manufactureras.',lee:'Un valor más alto indica una economía que depende más de sus fábricas.',f:['INEGI, PIB por Entidad Federativa',pib],lim:'Puede bajar aunque la industria crezca, si otras actividades crecen más. El dato de 2025 es preliminar.'},
+{t:'Exportaciones',u:'Millones de dólares por trimestre',d:0,c:'%',v:[['','exp']],def:'Valor de las mercancías que se exportan desde cada estado: agropecuarias, mineras, petroleras y manufactureras.',lee:'Compara un trimestre con el mismo del año anterior, porque hay altas y bajas de temporada.',f:['INEGI, Exportaciones por Entidad Federativa','https://www.inegi.org.mx/programas/exporta_ef/'],lim:'No incluye comercio ni servicios. Son dólares corrientes, sin descontar la inflación. Las cifras más recientes son preliminares.'},
+{t:'Participación económica',u:'Porcentaje de la población de 15 años y más',s:' %',d:1,c:'p',v:[['Mujeres','muj'],['Hombres','hom'],['Diferencia','']],def:'Proporción de personas de 15 años y más que trabajan o buscan trabajo.',lee:'La diferencia resta la tasa de las mujeres a la de los hombres. Mientras más grande, mayor es la brecha.',f:['INEGI, ENOE',enoe],lim:'No cuenta como participación el trabajo doméstico y de cuidados sin pago. '+corte+' La diferencia es cálculo propio.'},
+{t:'Desocupación',u:'Porcentaje de la población económicamente activa',s:' %',d:1,c:'p',v:[['','desoc']],def:'Proporción de quienes participan en la economía que no tienen trabajo y lo están buscando.',lee:'Una tasa baja no significa que el empleo sea bueno. Conviene leerla junto con la informalidad y las condiciones críticas.',f:['INEGI, ENOE',enoe],lim:'Los cambios de unas décimas pueden deberse al margen de error de la encuesta. '+corte},
+{t:'Informalidad laboral',u:'Porcentaje de la población ocupada (tasa TIL1)',s:' %',d:1,c:'p',v:[['','til1']],def:'Proporción de personas ocupadas en negocios informales o en empleos sin protección laboral.',lee:'Un valor de 40 % indica que 4 de cada 10 personas ocupadas trabajan en la informalidad.',f:['INEGI, ENOE',enoe],lim:'Es una estimación de encuesta, con margen de error. '+corte},
+{t:'Condiciones críticas de ocupación',u:'Porcentaje de la población ocupada',s:' %',d:1,c:'p',v:[['','tcco']],def:'Proporción de personas ocupadas que trabajan menos de 35 horas por razones ajenas a su voluntad, más de 35 horas con ingresos menores al salario mínimo, o más de 48 horas con hasta dos salarios mínimos.',lee:'Un valor más alto indica más personas con jornadas o ingresos inadecuados.',f:['INEGI, ENOE',enoe],lim:'Depende del salario mínimo: cuando este sube, más personas quedan por debajo del umbral aunque su ingreso no baje. Por eso no toda el alza es un deterioro. '+corte},
+{t:'Ingreso laboral real por persona',u:'Pesos al mes, a precios del primer trimestre de 2020',p:'$',d:0,c:'%',v:[['','ing']],def:'Ingreso por trabajo de cada hogar, repartido entre todos sus integrantes, sin el efecto de la inflación.',lee:'Si sube, el trabajo de los hogares alcanza para comprar más.',f:['INEGI, Pobreza Laboral',pl],lim:'Solo cuenta ingresos del trabajo, no remesas, pensiones ni programas sociales. '+corte},
+{t:'Pobreza laboral',u:'Porcentaje de la población',s:' %',d:1,c:'p',v:[['','pl']],def:'Proporción de personas que viven en hogares donde el ingreso por trabajo no alcanza para comprar la canasta alimentaria de todos sus integrantes.',lee:'Un valor de 25 % indica que esto ocurre con una de cada cuatro personas.',f:['INEGI, Pobreza Laboral',pl],lim:'No es la pobreza total: deja fuera remesas, pensiones y programas sociales. '+corte}];
+const $=i=>document.getElementById(i),E3='CNT',cor=['Coah.','N. L.','Tamps.'],ord=['1.er','2.º','3.er','4.º'];
+let ti=0,tv=0,sel=null;
+const datos=(x,v)=>{const k=x.v[v][1];return [...E3].map(e=>k?ser[k][e]:ser.hom[e].map((h,i)=>h===null?null:+(h-ser.muj[e][i]).toFixed(1)))};
+const fmt=(x,v,n)=>n===null?'sin dato':(x.p||'')+num(n,x.d)+(x.v[v][0]==='Diferencia'?'':x.s||'');
+const per=(x,i)=>x.a?String(2018+i):`${ord[i%4]} trim. de ${2019+Math.floor(i/4)}`;
+$('ts').innerHTML=tabl.map((x,i)=>`<option value="${i}">${x.t}</option>`).join('');
+$('tb').innerHTML=tabl.map((x,i)=>`<li><button type="button" data-i="${i}">${x.t}</button></li>`).join('');
+function graf(){
+  const x=tabl[ti],S=datos(x,tv),n=S[0].length,svg=$('tsv'),W=svg.clientWidth,H=svg.clientHeight,ch=W<520;
+  if(!W)return;
+  const L=ch?44:56,Rt=ch?52:92,T=14,B=30,all=S.flat().filter(v=>v!==null);
+  let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+  const raw=(hi-lo)/5,pw=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(m=>m*pw).find(s=>s>=raw);
+  lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
+  const X=i=>L+i*(W-L-Rt)/(n-1),Y=v=>T+(hi-v)*(H-T-B)/(hi-lo),dt=st<1?1:0;
+  let h='';for(let v=lo;v<=hi+st/9;v+=st){const c=Math.abs(v)<st/9;h+=`<line x1="${L}" x2="${W-Rt}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fff" stroke-opacity="${c&&lo<0?.75:.16}"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${num(c?0:v,dt)}</text>`}
+  const paso=x.a?(ch?2:1):(ch?2:1);
+  for(let y=0;y<(x.a?n:Math.ceil(n/4));y+=paso)h+=`<text x="${X(x.a?y:y*4)}" y="${H-6}" text-anchor="middle">${(x.a?2018:2019)+y}</text>`;
+  const fin=S.map((s,k)=>({k,y:Y(s[n-1])})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<3;i++)if(fin[i].y-fin[i-1].y<17)fin[i].y=fin[i-1].y+17;
+  const sob=fin[2].y-(H-B);if(sob>0){fin[2].y-=sob;for(let i=1;i>=0;i--)fin[i].y=Math.min(fin[i].y,fin[i+1].y-17)}
+  S.forEach((s,k)=>{let p='',m=true;s.forEach((v,i)=>{if(v===null){m=true;return}p+=(m?'M':'L')+X(i).toFixed(1)+' '+Y(v).toFixed(1);m=false});
+    h+=`<path d="${p}" fill="none" stroke="${col[k]}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(n-1)}" cy="${Y(s[n-1])}" r="4.5" fill="${col[k]}" stroke="#4a0419" stroke-width="2"/>`});
+  fin.forEach(({k,y})=>h+=`<text class="l" x="${W-Rt+10}" y="${y+4}">${ch?cor[k]:nom[k]}</text>`);
+  svg.innerHTML=h+'<g id="cur"></g>';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('aria-label',`${x.t}. ${per(x,n-1)}: ${nom.map((e,k)=>e+' '+fmt(x,tv,S[k][n-1])).join(', ')}. Usa las flechas para recorrer los periodos.`);
+  $('tn').textContent=(lo>0?'El eje vertical no empieza en cero. ':'')+(S[0].includes(null)?'La línea se corta donde no hay dato.':'');
+  graf.m={x,S,n,X,Y,L,Rt,W,H,T,B};
+}
+function cursor(i){
+  const {x,S,n,X,Y,W,H,T,B}=graf.m,tip=$('tip');sel=i;
+  if(i===null){$('cur').innerHTML='';tip.hidden=true;return}
+  $('cur').innerHTML=`<line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${H-B}" stroke="#fff" stroke-opacity=".7"/>`+S.map((s,k)=>s[i]===null?'':`<circle cx="${X(i)}" cy="${Y(s[i])}" r="5" fill="${col[k]}" stroke="#4a0419" stroke-width="2"/>`).join('');
+  tip.innerHTML=`<b>${per(x,i)}</b>`+nom.map((e,k)=>`<span style="--k:${col[k]}"><i></i>${e}<em>${fmt(x,tv,S[k][i])}</em></span>`).join('');
+  tip.hidden=false;const w=tip.offsetWidth,c=X(i);tip.style.left=Math.max(0,Math.min(W-w,c>W/2?c-w-14:c+14))+'px';
+}
+function pinta(){
+  const x=tabl[ti],S=datos(x,tv),n=S[0].length,dif=x.v[tv][0]==='Diferencia',lag=x.a?1:4;
+  $('ts').value=ti;$('tb').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===ti));
+  $('tt').textContent=x.t;$('tu').textContent=dif?'Puntos porcentuales entre la tasa de hombres y la de mujeres':x.u;$('tl2').textContent='Dato más reciente: '+per(x,n-1);
+  $('tv').innerHTML=x.v.length>1?x.v.map((v,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===tv}">${v[0]}</button>`).join(''):'';
+  $('tk').innerHTML=nom.map((e,k)=>{const a=S[k][n-1],b=S[k][n-1-lag];let c='';
+    if(x.c){const q=x.c==='%'?(a/b-1)*100:a-b,r=+q.toFixed(1);c=r===0?'Igual que un año antes':`${r>0?'+':'−'}${num(Math.abs(r))} ${x.c==='%'?'%':'puntos'} en un año`}
+    return `<div style="--k:${col[k]}"><dt>${e}</dt><dd>${fmt(x,tv,a)}${c?'<small>'+c+'</small>':''}</dd></div>`}).join('');
+  $('tf').innerHTML=[['Qué mide',x.def],['Cómo leerlo',x.lee],['Limitaciones',x.lim],['Fuente',`<a href="${x.f[1]}">${x.f[0]}</a>. Consultado en diciembre de 2026.`]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('tda').innerHTML=`<thead><tr><th scope="col">Periodo</th>${nom.map((e,k)=>`<th scope="col">${innerWidth<520?cor[k]:e}</th>`).join('')}</tr></thead><tbody>${S[0].map((_,i)=>n-1-i).map(i=>`<tr><td>${per(x,i)}</td>${S.map(s=>`<td>${fmt(x,tv,s[i])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('tip').hidden=true;sel=null;graf();
+}
+const ir=i=>{ti=i;tv=0;pinta()};
+$('ts').addEventListener('change',e=>ir(+e.target.value));
+$('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ir(+b.dataset.i)});
+$('tv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tv=+b.dataset.v;pinta();$('tv').children[tv].focus()});
+const ptr=e=>{const m=graf.m,r=$('tsv').getBoundingClientRect(),i=Math.round((e.clientX-r.left-m.L)/((m.W-m.L-m.Rt)/(m.n-1)));cursor(Math.max(0,Math.min(m.n-1,i)))};
+$('tsv').addEventListener('pointermove',ptr);$('tsv').addEventListener('pointerdown',ptr);
+$('tsv').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')cursor(null)});$('tsv').addEventListener('blur',()=>cursor(null));
+$('tsv').addEventListener('keydown',e=>{const n=graf.m.n,i=sel??n;const d={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:n-1}[e.key];if(d===undefined)return;e.preventDefault();cursor(Math.max(0,Math.min(n-1,d)))});
+new ResizeObserver(()=>{graf()}).observe($('tg'));
+pinta();
+if(self===top)$('csv2').hidden=false;
 const blk=[
 ['Crecimiento y estructura productiva',['PIB estatal','Actividad económica trimestral','Estructura productiva','Productividad laboral estatal','Productividad municipal'],'INEGI'],
 ['Comercio e inversión',['Exportaciones por entidad','Inversión extranjera directa'],'INEGI y Secretaría de Economía'],
