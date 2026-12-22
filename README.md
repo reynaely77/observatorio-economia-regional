@@ -1,6 +1,6 @@
 # Observatorio de Economía Regional
 
-Página web de la propuesta. Todo el sitio está en `index.html`.
+Página web del proyecto. Todo el sitio está en `index.html`.
 
 ## Agregar un boletín
 
